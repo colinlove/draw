@@ -43,7 +43,10 @@ self.addEventListener('fetch', (event) => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {
-      const response = await fetch(request);
+      // Revalidate our own files: GitHub Pages lets the browser reuse them for 10 minutes,
+      // which can pair a new page with an old script or stylesheet just after a deploy.
+      const own = url.origin === self.location.origin;
+      const response = await fetch(request, own ? { cache: 'no-cache' } : {});
       // Font requests made without CORS give opaque responses, which are still cacheable.
       if (response.ok || response.type === 'opaque') {
         event.waitUntil(cache.put(request, response.clone()));
