@@ -260,7 +260,28 @@ $('keep').addEventListener('click', () => act({ board: [...scene.board, ...scene
 $('clear').addEventListener('click', () => act({ board: scene.board, strokes: [] }));
 $('wipe').addEventListener('click', () => act({ board: [], strokes: [] }));
 
+/* ---------- QR code linking to this app ---------- */
+
+const qr = $('qr');
+
+function showQR() {
+  // A file:// address is no use to another device, so fall back to the published one.
+  const url = location.protocol === 'file:' ? 'https://colinlove.github.io/draw/' : location.href.split(/[?#]/)[0];
+  const code = qrcode(0, 'M');
+  code.addData(url);
+  code.make();
+  $('qr-code').innerHTML = code.createSvgTag({ scalable: true, margin: 0 });
+  $('qr-url').textContent = url;
+  showMenu(false);
+  qr.showModal();
+}
+
+$('share').addEventListener('click', showQR);
+// A tap on the dimmed area around the card closes it.
+qr.addEventListener('click', (event) => { if (event.target === qr) qr.close(); });
+
 window.addEventListener('keydown', (event) => {
+  if (qr.open) return;
   if (event.key === 'Escape') return showMenu(false);
   if (!(event.ctrlKey || event.metaKey)) return;
   const key = event.key.toLowerCase();

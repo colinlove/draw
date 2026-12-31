@@ -7,6 +7,7 @@ const FILES = [
   'index.html',
   'manifest.json',
   'app.js',
+  'qrcode.min.js',
   'style.css',
   'icons/icon-192.png',
   'icons/icon-512.png',

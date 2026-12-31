@@ -29,7 +29,18 @@
       <button type="button" id="clear">Clear to board</button>
       <button type="button" id="wipe" class="danger">Wipe all</button>
     </div>
+    <button type="button" id="share" class="share" aria-label="Show QR code for this app">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3"/></svg>
+    </button>
   </div>
+
+  <dialog id="qr" aria-label="QR code for this app">
+    <form method="dialog">
+      <div id="qr-code"></div>
+      <p id="qr-url"></p>
+      <button>Close</button>
+    </form>
+  </dialog>
 
   <nav class="toolbar" aria-label="Tools">
     <button type="button" id="undo" aria-label="Undo">
@@ -44,6 +55,7 @@
     </button>
   </nav>
 
+  <script src="qrcode.min.js"></script>
   <script src="app.js"></script>
   <script>
     if ('serviceWorker' in navigator) {

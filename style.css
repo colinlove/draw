@@ -127,3 +127,32 @@ button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px
 
 .actions { display: flex; flex-direction: column; gap: 6px; }
 .danger { color: var(--danger); }
+
+.share {
+  align-self: flex-end;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  background: none;
+  border-color: transparent;
+  opacity: 0.6;
+}
+
+.share svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+/* Always black on white so that any phone can scan it. */
+dialog {
+  margin: auto;
+  width: min(340px, calc(100vw - 32px), calc(100vh - 140px));
+  padding: 20px;
+  border: none;
+  border-radius: 22px;
+  background: #ffffff;
+  color: #0f172a;
+  text-align: center;
+}
+
+dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
+#qr-code svg { display: block; width: 100%; height: auto; }
+#qr-url { margin: 12px 0; font-size: 0.75rem; word-break: break-all; user-select: text; -webkit-user-select: text; }
+dialog button { width: 100%; color: #0f172a; background: #e2e8f0; }
